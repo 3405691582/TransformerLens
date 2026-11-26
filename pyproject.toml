@@ -23,7 +23,6 @@
         "transformers>=5.9.0,<5.24",
         "typeguard>=4.2,<5",
         "typing-extensions",
-        "wandb>=0.13.5",
     ]
     description="An implementation of transformers tailored for mechanistic interpretability."
     license={text="MIT"}
@@ -45,6 +44,8 @@
         # source build. Declared conflicting with `lit` in [tool.uv] (vllm's transitive
         # numpy>=2 vs lit-nlp's numpy<2 cap).
         vllm=["vllm>=0.20.2,<0.21; sys_platform == 'linux'"]
+        # Logging for tools.training (TrainConfig.wandb).
+        wandb=["wandb>=0.13.5"]
 
     [project.scripts]
         build-docs="docs.make_docs:build_docs"
