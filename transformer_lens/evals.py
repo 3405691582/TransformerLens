@@ -11,7 +11,6 @@ from typing import Any, Dict, Iterable, List, Optional, Union
 import einops
 import torch
 import tqdm.auto as tqdm
-from datasets import load_dataset
 from torch.utils.data import DataLoader, Dataset
 
 from transformer_lens import utilities as utils
@@ -38,6 +37,8 @@ def make_wiki_data_loader(tokenizer, batch_size=8):
 
     Note there's likely to be dataset leakage into training data (though I believe GPT-2 was explicitly trained on non-Wikipedia data)
     """
+    from datasets import load_dataset
+
     wiki_data = load_dataset("wikitext", "wikitext-2-v1", split="train")
     print(len(wiki_data))
     dataset = utils.tokenize_and_concatenate(wiki_data, tokenizer)
@@ -51,6 +52,8 @@ def make_owt_data_loader(tokenizer, batch_size=8):
 
     I think the Mistral models were trained on this dataset, so they get very good performance.
     """
+    from datasets import load_dataset
+
     owt_data = load_dataset("stas/openwebtext-10k", split="train")
     print(len(owt_data))
     dataset = utils.tokenize_and_concatenate(owt_data, tokenizer)
@@ -65,6 +68,8 @@ def make_pile_data_loader(tokenizer, batch_size=8):
     The Pile is EleutherAI's general-purpose english dataset, made of 22 subsets
     including academic papers, books, internet content...
     """
+    from datasets import load_dataset
+
     pile_data = load_dataset("NeelNanda/pile-10k", split="train")
     print(len(pile_data))
     dataset = utils.tokenize_and_concatenate(pile_data, tokenizer)
@@ -79,6 +84,8 @@ def make_code_data_loader(tokenizer, batch_size=8):
     All models seem to get significantly lower loss here (even non-code trained models like GPT-2),
     presumably code is much easier to predict than natural language?
     """
+    from datasets import load_dataset
+
     code_data = load_dataset("codeparrot/codeparrot-valid-v2-near-dedup", split="train")
     print(len(code_data))
     dataset = utils.tokenize_and_concatenate(code_data, tokenizer, column_name="content")
@@ -208,6 +215,8 @@ def make_mmlu_data_loader(
             f"Invalid subject(s): {invalid_subjects}. "
             f"Valid subjects: {', '.join(sorted(MMLU_SUBJECTS))}"
         )
+
+    from datasets import load_dataset
 
     # Load data for each subject
     mmlu_data = []

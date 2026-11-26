@@ -3,7 +3,6 @@
     dependencies=[
         "accelerate>=1.1.0",       # align_module_device (device_map disk offload)
         "beartype>=0.14.1",
-        "datasets>=2.7.1",
         "einops>=0.6.0",
         "fancy-einsum>=0.0.3",
         "huggingface-hub>=0.23.2",
@@ -33,6 +32,8 @@
     version="0.0.0"
 
     [project.optional-dependencies]
+        # load_dataset-backed helpers (evals, get_dataset, tokenize_and_concatenate).
+        datasets=["datasets>=2.7.1"]
         # chardet<6 works around a `requests<=2.32` compatibility-check warning that fires
         # whenever chardet>=6 is installed. Remove the pin when psf/requests bumps the cap.
         evals=["chardet<6", "lm-eval>=0.4"]

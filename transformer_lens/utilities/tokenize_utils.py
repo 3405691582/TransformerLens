@@ -7,17 +7,19 @@ from __future__ import annotations
 
 import os
 from copy import deepcopy
-from typing import Any, Optional, cast
+from typing import TYPE_CHECKING, Any, Optional, cast
 
 import einops
 import numpy as np
 import torch
-from datasets.arrow_dataset import Dataset
-from datasets.iterable_dataset import IterableDataset
 from transformers import AutoTokenizer, PreTrainedTokenizerBase, PreTrainedTokenizerFast
 
 from transformer_lens.utilities.hf_utils import keep_single_column
 from transformer_lens.utilities.tensors import get_cumsum_along_dim
+
+if TYPE_CHECKING:
+    from datasets.arrow_dataset import Dataset
+    from datasets.iterable_dataset import IterableDataset
 
 
 def tokenize_and_concatenate(

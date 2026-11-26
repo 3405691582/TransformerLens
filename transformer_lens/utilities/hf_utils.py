@@ -14,14 +14,15 @@ import random
 import shutil
 import stat
 import time
-from typing import Any, Callable, Dict, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Dict, TypeVar
 
 import torch
-from datasets.arrow_dataset import Dataset
-from datasets.iterable_dataset import IterableDataset
-from datasets.load import load_dataset
 from huggingface_hub import hf_hub_download
 from huggingface_hub.constants import HF_HUB_CACHE
+
+if TYPE_CHECKING:
+    from datasets.arrow_dataset import Dataset
+    from datasets.iterable_dataset import IterableDataset
 
 CACHE_DIR = HF_HUB_CACHE
 logger = logging.getLogger(__name__)
@@ -275,6 +276,8 @@ def get_dataset(dataset_name: str, **kwargs) -> Dataset:
         "wiki": "NeelNanda/wiki-10k",
     }
     if dataset_name in dataset_aliases:
+        from datasets.load import load_dataset
+
         dataset = load_dataset(dataset_aliases[dataset_name], split="train", **kwargs)
     else:
         raise ValueError(f"Dataset {dataset_name} not supported")
